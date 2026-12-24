@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Byggskolan",
+  "short_name": "Byggskolan",
+  "description": "En svensk kurs i att bygga appar och spel med AI, från första beställningen till Play Store.",
+  "lang": "sv",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8ecdd4",
+  "theme_color": "#ffffff",
+  "categories": ["education", "developer"],
+  "icons": [
+    { "src": "ikoner/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikoner/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikoner/ikon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Repetera", "url": "./#repetition", "icons": [{ "src": "ikoner/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Sök i kursen", "url": "./#sok", "icons": [{ "src": "ikoner/ikon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "ikoner/skarm-1.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Huset växer med en våning för varje del" },
+    { "src": "ikoner/skarm-2.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Lektioner med labb och bilder" },
+    { "src": "ikoner/skarm-bred.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Kursen på datorn" }
+  ]
+}

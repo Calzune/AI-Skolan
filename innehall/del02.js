@@ -1,0 +1,93 @@
+DELAR.push({
+  id: 'b', namn: 'Beställa rätt', kort: 'Skriv beställningar som ger rätt app från början.',
+  lektioner: [
+    L('b1', 'Fem delar i en bra beställning', 8, [
+      'En bra beställning behöver inte vara lång. Den behöver svara på fem frågor:',
+      { l: ['**Mål.** Vad ska appen hjälpa till med?', '**Vem.** Vem använder den, var och på vilken skärm?', '**Måste.** Det som absolut ska finnas i den här versionen.', '**Får inte.** Det du inte vill ha.', '**Klart när.** Hur du märker att den fungerar.'] },
+      { j: ['Bygg en matapp.', 'Bygg en app där jag planerar veckans middagar. Jag använder den i mobilen, ofta stående i affären. Måste: sju dagar, en rätt per dag och en inköpslista som slår ihop ingredienserna. Får inte: ingen inloggning, inga recept från nätet. Klart när jag kan planera en vecka och bocka av varor på listan även utan nät.'] },
+      'Den andra är bara fem meningar, men tar bort nästan alla gissningar. "Stående i affären" säger till exempel att knapparna måste vara stora och att det ska gå fort.',
+    ], 'Mål, vem, måste, får inte, klart när.',
+    'Skriv en beställning med alla fem delarna för en egen idé. Använd Promptbyggaren under Verktyg om du vill ha hjälp med formen.', null, [
+      Q('Vilken del saknas? "Bygg en vattenlogg för mobilen. Den ska ha en knapp för varje glas och visa dagens summa. Ingen inloggning."', ['Klart när', 'Får inte', 'Måste', 'Alla fem finns'], 'Det står inte hur du märker att den fungerar, till exempel "klart när dagens summa finns kvar när jag öppnar appen igen".'),
+      Q('Varför är "jag använder den stående i affären" användbar information?', ['Den påverkar storlek, tempo och hur lite som ska synas', 'Den avgör om appen kan läggas upp i Play Store senare', 'Den avgör vilket programspråk Claude väljer', 'Den krävs för att Claude ska få ställa frågor'], 'Situationen styr hur appen ska fungera, och det kan bara du berätta.'),
+      Q('Vad ska stå under "Får inte"?', ['Sådant Claude annars kan lägga till men som du inte vill ha', 'Alla fel som du tror kan uppstå när någon använder appen', 'Delar av appen som bara du får använda', 'Saker som är förbjudna enligt Googles regler'], 'Inloggning, reklam och extra sidor är typiska tillägg som du kan säga nej till direkt.'),
+    ]),
+    L('b2', 'Låt Claude intervjua dig', 8, [
+      'Du vet mer om din idé än du kommer på att skriva. Låt därför Claude ställa frågorna. Det är ett av de mest lönsamma knepen som finns: några minuters frågor kan spara flera timmars ombyggnad.',
+      'Be om **alla frågor på en gång**, gärna med förslag på svar. Då kan du svara i ett svep och sedan lämna Claude att arbeta.',
+      { h: 'Spara svaret som en fil' },
+      'Be Claude sammanfatta allt i ett dokument, ofta kallat `SPEC.md`. Den filen är din ritning. Den kan du ge till en **ny, tom session** som bygger. Den nya sessionen slipper läsa hela diskussionen och börjar med ett rent bord.',
+      { s: ['Session 1: intervju och ritning.', 'Du läser ritningen och rättar.', 'Session 2: "Läs SPEC.md och bygg del 1".'] },
+    ], 'Intervju först, ritning i en fil, bygg i en ny session.',
+    'Kör intervjun på din egen idé. Rätta minst en sak i ritningen innan du är nöjd.', 'Jag vill bygga [idé]. Intervjua mig innan du bygger något.\n\nStäll alla frågor du behöver på en gång, högst tolv, med ett förslag på svar till varje. Fråga om det jag troligen inte har tänkt på, inte om självklarheter.\n\nNär jag svarat skriver du SPEC.md med: mål, vem som använder den, vad som ingår i version 1, vad som får vänta, hur varje skärm fungerar och hur vi testar att det är klart. Skriv ingen kod än.', [
+      Q('Varför bygger du i en ny session efter intervjun?', ['Den nya sessionen slipper bära med sig hela diskussionen', 'Den gamla sessionen kan inte skapa filer efter en intervju', 'Du får nya krediter varje gång du byter session', 'Intervjun raderas annars när bygget börjar'], 'Ritningen innehåller allt viktigt. Resten av samtalet är bara tyngd som läses om varje gång.'),
+      Q('Vad är SPEC.md?', ['En textfil med ritningen för appen', 'En fil som Google kräver före publicering', 'En lista över kända fel i appen', 'Koden som startar appen'], 'Namnet är bara en vana. Innehållet är det viktiga.'),
+      Q('Vilken intervjubegäran är bäst?', ['Ställ alla frågor på en gång, med förslag på svar', 'Ställ en fråga i taget tills du är klar', 'Gissa själv det du inte vet', 'Fråga bara om färger'], 'Alla frågor på en gång ger färre rundor, och förslagen gör det lätt att svara.'),
+    ]),
+    L('b3', 'Gör första versionen liten', 7, [
+      'Den vanligaste orsaken till att projekt dör är att version ett är för stor. Allt blir halvfärdigt, felen gömmer sig och krediterna tar slut innan något är roligt att använda.',
+      'Ställ i stället frågan: **vilken är den minsta versionen som jag skulle använda i morgon?** Bygg den. Allt annat hamnar på en lista som heter Senare.',
+      { j: ['Ett kriminalspel med karta över Sverige, gäng, rivaler, handel, bostäder, väder och spel mot andra.', 'Version 1: en stad, tre sorters brott, pengar och risk att åka fast. Går att spela i tio minuter. Senare: karta, gäng, rivaler.'] },
+      'Är version 1 rolig i tio minuter vet du att idén håller. Är den tråkig har du sparat veckor.',
+      { h: 'Milstolpar' },
+      'Dela sedan upp resten i steg där appen fungerar efter varje steg. Efter varje milstolpe testar du och sparar.',
+    ], 'Minsta versionen du själv skulle använda i morgon. Resten på listan Senare.',
+    'Ta din ritning och stryk allt som inte behövs i morgon. Flytta det till Senare.', 'Här är min ritning: [klistra in eller hänvisa till SPEC.md].\n\nFöreslå den minsta version jag skulle ha nytta av redan i morgon. Lägg resten under "Senare". Dela sedan upp bygget i milstolpar där appen fungerar efter varje steg. Skriv ingen kod.', [
+      Q('Vad är målet med version 1?', ['Att snabbt få veta om idén håller', 'Att ha alla viktiga funktioner på plats', 'Att se färdig ut så att den går att visa upp', 'Att bli godkänd i Play Store'], 'Version 1 är ett test av idén. Den ska vara användbar men liten.'),
+      Q('Vad kännetecknar en bra milstolpe?', ['Appen fungerar och går att testa när den är klar', 'All kod för nästa del är skriven, men appen går inte att köra än', 'Den tar lika lång tid som alla andra milstolpar', 'Den avslutas med att koden skrivs om'], 'Om något fungerar efter varje steg vet du alltid var ett nytt fel kom in.'),
+      Q('Du kommer på en rolig idé mitt i bygget. Vad gör du?', ['Skriver den på listan Senare', 'Ber om den direkt i nästa meddelande', 'Börjar om från början', 'Struntar i den helt'], 'Då tappar du inte idén, men du tappar inte heller fokus.'),
+    ]),
+    L('b4', 'Visa i stället för att beskriva', 7, [
+      'En bild säger det du annars behöver tio meddelanden för att förklara. Claude kan titta på skärmdumpar, foton och skisser.',
+      { l: ['**Skärmdump av din app** med "den här knappen ligger för nära kanten".', '**Foto av en skiss** på papper. Fula skisser fungerar utmärkt.', '**Skärmdump av något du gillar.** Säg *vad* du gillar: färgerna, avstånden, tempot eller stämningen.', '**Exempeldata.** Klistra in tre riktiga rader ur din lista så att formatet blir rätt.'] },
+      { h: 'Säg vad i bilden som räknas' },
+      'Skickar du bara en bild vet Claude inte vad du menar. Skriv alltid en mening om vad den ska användas till.',
+      { j: ['[bild] Gör så här.', '[bild] Jag vill ha samma mörka stämning och stora siffror som här, men min egen layout. Kopiera inte ikonerna.'] },
+      'Bilder tar också plats i samtalet. Skicka den som behövs, inte femton stycken.',
+    ], 'Skicka en bild och skriv en mening om vad i bilden som räknas.',
+    'Ta en skärmdump av din första app, ringa in något du vill ändra och skicka den med en mening om vad som ska bli annorlunda.', null, [
+      Q('Du skickar en skärmdump av ett spel du gillar. Vad ska du skriva till?', ['Vad i bilden du vill ta efter', 'Ingenting, bilden räcker', 'Att Claude ska kopiera allt exakt', 'Bildens storlek i pixlar'], 'Annars måste Claude gissa om det är färgerna, layouten eller något annat du menar.'),
+      Q('Varför hjälper det att klistra in tre riktiga exempelrader?', ['Då blir formatet rätt från början', 'Då slipper Claude skriva kod som läser datan', 'Då behöver du inte testa med egen data', 'Då laddas appen snabbare'], 'Riktiga exempel visar datum, enheter och undantag som är svåra att beskriva.'),
+      Q('Fungerar en ful pappersskiss?', ['Ja, om du skriver vad delarna är', 'Nej, den måste ritas i ett designprogram', 'Bara om den är i färg', 'Nej, Claude kan inte se foton'], 'Placeringen är det viktiga, inte hur snyggt du ritar.'),
+    ]),
+    L('b5', 'Be om ändringar som blir rätt', 7, [
+      'Efter första versionen handlar nästan allt om ändringar. En bra ändringsbegäran har fyra delar:',
+      { l: ['**Var:** vilken skärm eller vilken knapp.', '**Nu:** vad som händer i dag.', '**Vill:** vad som ska hända i stället.', '**Rör inte:** vad som ska vara precis som det är.'] },
+      { j: ['Listan är konstig, fixa.', 'På startsidan sorteras listan efter när jag lade till varan. Jag vill ha den sorterad efter butiksavdelning. Ändra inte utseendet.'] },
+      'Den sista raden är viktigare än man tror. Annars kan Claude passa på att "förbättra" saker du var nöjd med.',
+      { h: 'Skilj på fel och önskemål' },
+      'Dela upp listan i **fel** (något fungerar inte) och **önskemål** (du vill ha det annorlunda). Felen först. Då byggs inget nytt ovanpå något trasigt.',
+    ], 'Var, nu, vill, rör inte.',
+    'Skriv om två av dina vaga ändringar till det här formatet.', 'Gör de här ändringarna i en omgång. Ändra inget annat.\n\nFel:\n1. [Var] [Nu händer] [Ska hända]\n2. ...\n\nÖnskemål:\n1. [Var] [Vill ha]\n2. ...\n\nBerätta till sist kort vad du ändrade och hur jag testar varje punkt.', [
+      Q('Vilken ändring är tydligast?', ['På resultatsidan visas poängen utan mellanslag, 12000. Visa 12 000. Rör inget annat.', 'Gör poängen finare.', 'Siffrorna är fel, du vet vad jag menar.', 'Förbättra hela resultatsidan.'], 'Den säger var, hur det är nu, hur det ska bli och vad som inte ska röras.'),
+      Q('Varför skriver man "ändra inget annat"?', ['För att Claude inte ska göra om sådant du är nöjd med', 'För att Claude annars måste be om lov för varje fil den öppnar', 'För att ändringen ska sparas på GitHub', 'För att det annars räknas som en ny beställning'], 'Det håller ändringen liten, lätt att testa och billig.'),
+      Q('I vilken ordning tar du fel och önskemål?', ['Fel först, sedan önskemål', 'Önskemål först, medan de är färska', 'Ett av varje, växelvis', 'Allt på en gång, utan ordning'], 'Nytt som byggs ovanpå ett fel måste ofta göras om.'),
+    ]),
+    L('b6', 'Klart när: be om bevis', 8, [
+      'AI:n kan säga "nu fungerar det" fast det inte gör det. Den ljuger inte med flit, men den har kanske inte provat. Lösningen är att **ge den ett sätt att kontrollera sig själv** och be om bevis.',
+      { l: ['"Kör appen och ta en skärmdump i mobilstorlek."', '"Skriv tester för uträkningen och visa att de går igenom."', '"Prova att lägga till en vara, ladda om sidan och kontrollera att den finns kvar."'] },
+      'I Claude Code kan Claude öppna appen i en webbläsare, trycka på knappar och titta på resultatet. Be om det, så hittar den många fel innan du gör det.',
+      { h: 'Gör målet mätbart' },
+      { j: ['Gör spelet snabbt.', 'Spelet ska hålla 60 bilder per sekund med 50 fiender på skärmen. Mät och visa siffran.'] },
+      'Ju tydligare mål, desto färre rundor behöver du.',
+    ], 'Lita inte på "klart". Be om bevis: skärmdump, test eller mätning.',
+    'Lägg till en rad "Klart när" i din beställning som Claude själv kan kontrollera.', 'Innan du säger att det är klart: kör appen i mobilstorlek, gå igenom hela flödet [beskriv], och visa skärmdumpar. Skriv vad du testade, vad som fungerade och vad du inte kunde testa.', [
+      Q('Vilket "klart när" kan Claude själv kontrollera?', ['Varan finns kvar när sidan laddas om', 'Appen känns bra att använda i affären', 'Sidan ser modern och proffsig ut', 'De som provar appen gillar den'], 'Det går att prova. Känslan får du själv bedöma.'),
+      Q('Claude skriver "klart!" men visar inget. Vad ber du om?', ['Bevis, till exempel en skärmdump eller ett testresultat', 'Att den skriver koden en gång till för säkerhets skull', 'En förklaring av hur koden fungerar, rad för rad', 'Ett löfte om att allt är testat'], 'Bevis avslöjar om det faktiskt har provats.'),
+      Q('Hur gör du "spelet ska vara snabbt" mätbart?', ['Sätter ett mål i bilder per sekund', 'Skriver att det ska vara mycket snabbt', 'Jämför med ett spel du gillar', 'Ber Claude göra så gott det går'], 'Ett tal går att mäta och jämföra.'),
+    ]),
+    L('b7', 'Planläge: tänk innan ni bygger', 7, [
+      'Claude Code har ett **planläge** där Claude får läsa och tänka men inte ändra något. Du får en plan att godkänna. Det är billigt att ändra en plan och dyrt att ändra ett halvfärdigt bygge.',
+      { l: ['**I mobilen och på webben:** plusknappen vid textrutan, sedan behörighetsläge och Plan.', '**I terminalen:** `Shift+Tab` växlar läge, eller skriv `/plan`.'] },
+      { h: 'När ska du planera?' },
+      { l: ['Ny app eller ny stor funktion: **ja**.', 'Ändring som rör flera delar av appen: **ja**.', 'Du kan beskriva ändringen i en mening: **nej**, bara gör det.'] },
+      { h: 'Läs planen så här' },
+      'Leta efter tre saker: löser den rätt problem, finns det något du inte bett om, och hur vet ni att den lyckats? Förstår du inte ett steg, fråga. Det är där du lär dig mest.',
+    ], 'Planera när det är stort eller oklart. Bara gör det när det ryms i en mening.',
+    'Starta nästa större ändring i planläge och ställ minst en fråga om planen innan du godkänner.', 'Gör en plan för [funktion]. Ändra ingen kod än. Skriv vilka delar som påverkas, i vilken ordning du bygger, vad som kan gå fel och hur vi testar. Markera det du är osäker på.', [
+      Q('Vad gör Claude i planläget?', ['Undersöker och föreslår, utan att ändra filer', 'Bygger en första version och frågar sedan om den duger', 'Skriver koden men sparar den inte på GitHub', 'Delar upp arbetet mellan flera agenter'], 'Du godkänner planen innan något ändras.'),
+      Q('När är planläge onödigt?', ['När du ska byta färg på en knapp', 'När du ska lägga till flera spelare', 'När du startar en ny app', 'När ändringen rör hela appen'], 'Ryms ändringen i en mening kostar planen mer än den ger.'),
+      F('Vad letar du efter när du läser en plan?', ['Om den löser rätt problem', 'Om något ingår som du inte bett om', 'Hur ni vet att det lyckats'], ['Om den är tillräckligt lång', 'Om den innehåller engelska ord'], 'De tre frågorna fångar de flesta dyra missförstånd.'),
+    ]),
+  ],
+});

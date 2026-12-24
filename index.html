@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv" data-pwa>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Byggskolan</title>
+<!-- claude <meta name="claude:search" content="En svensk kurs i att bygga appar och spel med AI, från första prompten till Play Store. Man läser korta lektioner, svarar på frågor, gör prov som låser upp nästa del, repeterar, bygger övningsprojekt och frågar en AI-mentor. Startsidan visar ett rött trähus som byggs våning för våning. Kan också kallas utbildning, läroapp, promptkurs eller nybörjarkurs i Claude Code och spelmotorer."> -->
+<!-- claude <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"> -->
+<!-- pwa -->
+<meta name="description" content="En svensk kurs i att bygga appar och spel med AI, från första beställningen till Play Store.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1613" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikoner/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Byggskolan">
+<link rel="stylesheet" href="typsnitt/typsnitt.css">
+<!-- /pwa -->
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header id="topp">
+  <a class="namn" href="#hem">Byggskolan</a>
+  <nav id="meny" aria-label="Huvudmeny">
+    <a href="#hem" data-n="hem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Kursen</span></a>
+    <a href="#trana" data-n="trana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><span>Träna</span></a>
+    <a href="#byggen" data-n="byggen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h9V5h5l2 4-2 2h-5M8 11v9h4v-9"/></svg><span>Byggen</span></a>
+    <a href="#verktyg" data-n="verktyg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10H4zM9 9V5h6v4M4 13h16M12 12v3"/></svg><span>Verktyg</span></a>
+    <a href="#mentor" data-n="mentor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 20c1-5 4-6 8-6s7 1 8 6"/></svg><span>Mentor</span></a>
+  </nav>
+  <!-- claude <span class="delning"><claude-comment></claude-comment><claude-share></claude-share></span> -->
+</header>
+<!-- pwa -->
+<div id="nyversion" role="status" hidden>Ny version finns. <button>Uppdatera</button></div>
+<!-- /pwa -->
+<main id="vy" tabindex="-1"><p class="spalt">Kursen laddas.</p></main>
+<div id="besked" role="status" aria-live="polite"></div>
+<script src="exempel.js"></script>
+<script src="innehall/del01.js"></script>
+<script src="innehall/del02.js"></script>
+<script src="innehall/del03.js"></script>
+<script src="innehall/del04.js"></script>
+<script src="innehall/del05.js"></script>
+<script src="innehall/del06.js"></script>
+<script src="innehall/del07.js"></script>
+<script src="innehall/del08.js"></script>
+<script src="innehall/del09.js"></script>
+<script src="innehall/del10.js"></script>
+<script src="innehall/genomgangar.js"></script>
+<script src="innehall/provfragor.js"></script>
+<script src="bilder.js"></script>
+<script src="innehall/traning.js"></script>
+<script src="labb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
